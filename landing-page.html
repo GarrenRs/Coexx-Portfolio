@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codexx Portfolio - Luxury Portfolio Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <meta name="description" content="Professional Portfolio Management System with Luxury Gold Theme - Complete Admin Dashboard, CV Generator, and More">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8941E;
+            --light-gold: #F4E4B9;
+            --dark-bg: #1a1a2e;
+            --darker-bg: #16162a;
+            --text-light: #ffffff;
+            --text-gray: #b8b8b8;
+            --gradient: linear-gradient(135deg, #D4AF37 0%, #F4E4B9 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--darker-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body[lang="ar"] {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--gradient);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        body[dir="rtl"] .lang-switcher {
+            right: auto;
+            left: 20px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--dark-bg);
+            padding: 8px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--dark-bg);
+            color: var(--primary-gold);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 80px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%, rgba(212, 175, 55, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            top: -300px;
+            right: -300px;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .hero .tagline {
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .price-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(26, 26, 46, 0.8) 100%);
+            border: 3px solid var(--primary-gold);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 40px auto;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+        }
+
+        .original-price {
+            font-size: 1.8rem;
+            color: var(--text-gray);
+            text-decoration: line-through;
+            margin-bottom: 10px;
+        }
+
+        .current-price {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .price-note {
+            color: var(--primary-gold);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .email-capture {
+            margin: 40px auto;
+            max-width: 500px;
+        }
+
+        .email-capture input {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid var(--primary-gold);
+            background: rgba(26, 26, 46, 0.8);
+            color: var(--text-light);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .email-capture input:focus {
+            outline: none;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--gradient);
+            color: var(--dark-bg);
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 20px;
+            background: var(--dark-bg);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            color: var(--primary-gold);
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(26, 26, 46, 0.5) 100%);
+            padding: 40px;
+            border-radius: 25px;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(26, 26, 46, 0.7) 100%);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+        }
+
+        .feature-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+        }
+
+        .feature-desc {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 20px;
+            border-left: 5px solid var(--primary-gold);
+        }
+
+        body[dir="rtl"] .benefit-item {
+            border-left: none;
+            border-right: 5px solid var(--primary-gold);
+        }
+
+        .benefit-icon {
+            font-size: 3.5rem;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .benefit-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+
+        .benefit-content p {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* What's Included */
+        .whats-included {
+            padding: 100px 20px;
+            background: var(--dark-bg);
+        }
+
+        .included-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .included-item {
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            border-radius: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .included-item:hover {
+            border-color: var(--primary-gold);
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .check-icon {
+            font-size: 2rem;
+            color: var(--primary-gold);
+        }
+
+        .included-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(26, 26, 46, 0.8) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            margin: 30px auto;
+            max-width: 800px;
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+        }
+
+        .author-info h4 {
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 100px 20px;
+            background: var(--dark-bg);
+            text-align: center;
+        }
+
+        .guarantee-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        footer {
+            background: var(--darker-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        footer p {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.3rem;
+            }
+
+            .current-price {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .benefit-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-en="Codexx Portfolio">Codexx Portfolio</h1>
+            <p class="subtitle" data-en="Luxury Gold Edition">Luxury Gold Edition</p>
+            <p class="tagline" data-en="Professional Portfolio Management System with Complete Admin Dashboard">Professional Portfolio Management System with Complete Admin Dashboard</p>
+            
+            <div class="price-box">
+                <div class="original-price" data-en="Regular Price: $97">Regular Price: $97</div>
+                <div class="current-price" data-en="$67">$67</div>
+                <div class="price-note" data-en="🎉 Limited Time Offer - Save $30!">🎉 Limited Time Offer - Save $30!</div>
+            </div>
+
+            <div class="email-capture">
+                <input type="email" id="emailInput" placeholder="Enter your email for exclusive updates" data-placeholder-en="Enter your email for exclusive updates">
+                <a href="https://1dullar.store" class="cta-button" onclick="captureEmail()" data-en="🛒 Get Instant Access Now">🛒 Get Instant Access Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-en="🌟 Premium Features">🌟 Premium Features</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3 class="feature-title" data-en="Luxury Portfolio Website">Luxury Portfolio Website</h3>
+                    <p class="feature-desc" data-en="Stunning gold-themed portfolio with responsive design, perfect for showcasing your work professionally">Stunning gold-themed portfolio with responsive design, perfect for showcasing your work professionally</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3 class="feature-title" data-en="Complete Admin Dashboard">Complete Admin Dashboard</h3>
+                    <p class="feature-desc" data-en="Powerful admin panel to manage all content: projects, skills, messages, and settings - no coding required!">Powerful admin panel to manage all content: projects, skills, messages, and settings - no coding required!</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3 class="feature-title" data-en="CV/Resume Generator">CV/Resume Generator</h3>
+                    <p class="feature-desc" data-en="Auto-generate professional PDF resumes from your portfolio data with one click">Auto-generate professional PDF resumes from your portfolio data with one click</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📧</div>
+                    <h3 class="feature-title" data-en="Contact Management">Contact Management</h3>
+                    <p class="feature-desc" data-en="Built-in contact forms with message tracking and visitor analytics">Built-in contact forms with message tracking and visitor analytics</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title" data-en="Enterprise Security">Enterprise Security</h3>
+                    <p class="feature-desc" data-en="Password encryption, secure sessions, XSS protection, and automatic backups">Password encryption, secure sessions, XSS protection, and automatic backups</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title" data-en="Deploy-Ready">Deploy-Ready</h3>
+                    <p class="feature-desc" data-en="Pre-configured for instant deployment on Replit, Heroku, or any cloud platform">Pre-configured for instant deployment on Replit, Heroku, or any cloud platform</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title" data-en="💎 Why Choose Codexx Portfolio?">💎 Why Choose Codexx Portfolio?</h2>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">⚡</div>
+                <div class="benefit-content">
+                    <h3 data-en="Launch in Minutes, Not Days">Launch in Minutes, Not Days</h3>
+                    <p data-en="Skip months of development. Get a fully functional, professional portfolio website with admin panel ready to use immediately.">Skip months of development. Get a fully functional, professional portfolio website with admin panel ready to use immediately.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">💰</div>
+                <div class="benefit-content">
+                    <h3 data-en="Save Thousands in Development Costs">Save Thousands in Development Costs</h3>
+                    <p data-en="Hiring a developer to build this would cost $2,000-$5,000. Get the same professional quality for a fraction of the price.">Hiring a developer to build this would cost $2,000-$5,000. Get the same professional quality for a fraction of the price.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">🎨</div>
+                <div class="benefit-content">
+                    <h3 data-en="Stand Out with Luxury Design">Stand Out with Luxury Design</h3>
+                    <p data-en="The premium gold theme sets you apart from competitors using generic templates. Make a memorable first impression.">The premium gold theme sets you apart from competitors using generic templates. Make a memorable first impression.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">📱</div>
+                <div class="benefit-content">
+                    <h3 data-en="Perfect on All Devices">Perfect on All Devices</h3>
+                    <p data-en="Fully responsive design ensures your portfolio looks stunning on desktop, tablet, and mobile devices.">Fully responsive design ensures your portfolio looks stunning on desktop, tablet, and mobile devices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="whats-included">
+        <div class="container">
+            <h2 class="section-title" data-en="📦 What's Included">📦 What's Included</h2>
+            
+            <div class="included-grid">
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Complete Source Code">Complete Source Code</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Admin Dashboard">Admin Dashboard</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="PDF CV Generator">PDF CV Generator</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Contact Forms">Contact Forms</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Visitor Analytics">Visitor Analytics</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Secure Authentication">Secure Authentication</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Auto Backups">Auto Backups</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Responsive Design">Responsive Design</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Complete Documentation">Complete Documentation</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Easy Customization">Easy Customization</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="SEO Optimized">SEO Optimized</span>
+                </div>
+                <div class="included-item">
+                    <span class="check-icon">✅</span>
+                    <span class="included-text" data-en="Production Ready Servers">Production Ready Servers</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="screenshots" style="padding: 100px 20px; background: var(--darker-bg);">
+        <div class="container">
+            <h2 class="section-title" data-en="📸 Project Screenshots">📸 Project Screenshots</h2>
+            
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <!-- Screenshot 1: Main Portfolio -->
+                <div style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(26, 26, 46, 0.8) 100%); padding: 30px; border-radius: 20px; border: 2px solid rgba(212, 175, 55, 0.2); margin-bottom: 30px;">
+                    <h3 style="color: var(--primary-gold); font-size: 1.5rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 2rem;">🏠</span>
+                        <span data-en="Main Portfolio Page">Main Portfolio Page</span>
+                    </h3>
+                    <div style="background: rgba(212, 175, 55, 0.05); padding: 25px; border-radius: 15px; border: 2px solid var(--primary-gold); text-align: center;">
+                        <p style="color: var(--text-light); font-size: 1.1rem; margin: 0;" data-en="Main Portfolio">Main Portfolio</p>
+                    </div>
+                </div>
+
+                <!-- Screenshot 2: Login Page -->
+                <div style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(26, 26, 46, 0.8) 100%); padding: 30px; border-radius: 20px; border: 2px solid rgba(212, 175, 55, 0.2); margin-bottom: 30px;">
+                    <h3 style="color: var(--primary-gold); font-size: 1.5rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 2rem;">📝</span>
+                        <span data-en="Admin Login Page">Admin Login Page</span>
+                    </h3>
+                    <div style="background: rgba(212, 175, 55, 0.05); padding: 25px; border-radius: 15px; border: 2px solid var(--primary-gold); text-align: center;">
+                        <p style="color: var(--text-light); font-size: 1.1rem; margin: 0;" data-en="Login Page">Login Page</p>
+                    </div>
+                </div>
+
+                <!-- Screenshot 3: CV Preview -->
+                <div style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(26, 26, 46, 0.8) 100%); padding: 30px; border-radius: 20px; border: 2px solid rgba(212, 175, 55, 0.2); margin-bottom: 30px;">
+                    <h3 style="color: var(--primary-gold); font-size: 1.5rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 2rem;">📄</span>
+                        <span data-en="CV Preview Page">CV Preview Page</span>
+                    </h3>
+                    <div style="background: rgba(212, 175, 55, 0.05); padding: 25px; border-radius: 15px; border: 2px solid var(--primary-gold); text-align: center;">
+                        <p style="color: var(--text-light); font-size: 1.1rem; margin: 0;" data-en="CV Preview">CV Preview</p>
+                    </div>
+                </div>
+
+                <!-- Screenshot 4: Documentation -->
+                <div style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(26, 26, 46, 0.8) 100%); padding: 30px; border-radius: 20px; border: 2px solid rgba(212, 175, 55, 0.2);">
+                    <h3 style="color: var(--primary-gold); font-size: 1.5rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 2rem;">📚</span>
+                        <span data-en="Documentation Page">Documentation Page</span>
+                    </h3>
+                    <div style="background: rgba(212, 175, 55, 0.05); padding: 25px; border-radius: 15px; border: 2px solid var(--primary-gold); text-align: center;">
+                        <p style="color: var(--text-light); font-size: 1.1rem; margin: 0;" data-en="Documentation">Documentation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-en="💬 What Developers Say">💬 What Developers Say</h2>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text" data-en='"This portfolio system saved me weeks of development time. The admin panel is incredibly intuitive, and the gold design makes my work stand out. Best investment I made this year!"'>"This portfolio system saved me weeks of development time. The admin panel is incredibly intuitive, and the gold design makes my work stand out. Best investment I made this year!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SM</div>
+                    <div class="author-info">
+                        <h4>Sarah Mitchell</h4>
+                        <p data-en="Full-Stack Developer">Full-Stack Developer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text" data-en='"Clean code, professional design, and ready to deploy. I launched my portfolio in under 30 minutes. The CV generator alone is worth the price!"'>"Clean code, professional design, and ready to deploy. I launched my portfolio in under 30 minutes. The CV generator alone is worth the price!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JC</div>
+                    <div class="author-info">
+                        <h4>James Chen</h4>
+                        <p data-en="Software Engineer">Software Engineer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="section-title" data-en="🎯 Ready to Elevate Your Portfolio?">🎯 Ready to Elevate Your Portfolio?</h2>
+            <p style="font-size: 1.3rem; color: var(--text-gray); margin: 30px 0;" data-en="Join hundreds of professionals who have already upgraded their online presence">Join hundreds of professionals who have already upgraded their online presence</p>
+            
+            <div class="guarantee-badge" data-en="✨ 30-Day Money-Back Guarantee">✨ 30-Day Money-Back Guarantee</div>
+            
+            <div class="price-box">
+                <div class="original-price" data-en="Regular Price: $97">Regular Price: $97</div>
+                <div class="current-price" data-en="$67">$67</div>
+                <div class="price-note" data-en="⏰ Limited offer ends soon!">⏰ Limited offer ends soon!</div>
+            </div>
+
+            <div class="email-capture">
+                <input type="email" id="emailInput2" placeholder="Enter your email for exclusive updates" data-placeholder-en="Enter your email for exclusive updates">
+                <a href="https://1dullar.store" class="cta-button" onclick="captureEmail()" data-en="🛒 Get Instant Access Now">🛒 Get Instant Access Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p data-en="© 2025 Codexx Portfolio - Professional Portfolio Management System | All Rights Reserved">© 2025 Codexx Portfolio - Professional Portfolio Management System | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        function captureEmail() {
+            const email1 = document.getElementById('emailInput').value;
+            const email2 = document.getElementById('emailInput2').value;
+            const email = email1 || email2;
+            
+            if (email && email.includes('@')) {
+                // Store email in localStorage for potential future use
+                localStorage.setItem('userEmail', email);
+                console.log('Email captured:', email);
+                // Redirect happens via the href
+            } else {
+                alert('Please enter a valid email address');
+                return false;
+            }
+        }
+
+        // Load saved preference
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang') || 'en';
+            // No longer need to call switchLang on load, as we are removing language switching functionality.
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
